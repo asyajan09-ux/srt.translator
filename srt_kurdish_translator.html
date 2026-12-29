@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وەرگێڕی SRT بۆ کوردیی سۆرانی (تا ٥٠٠ بلۆک)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(135deg, #0b1220, #111827);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: 1.7rem;
+      color: #e0f2fe;
+    }
+
+    .header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    input[type="password"],
+    input[type="text"],
+    select,
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .row { grid-template-columns: 1fr; }
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .file-drop {
+      border: 2px dashed #475569;
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.6);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .file-drop:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .file-drop input[type="file"] {
+      display: none;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s, opacity 0.2s, background 0.2s;
+    }
+
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+    .btn-success {
+      background: var(--success);
+      color: #052e16;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    .progress-wrap {
+      margin-top: 16px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+      height: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      transition: width 0.25s ease;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .log {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 14px;
+      max-height: 200px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      direction: ltr;
+      text-align: left;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .preview-box {
+      width: 100%;
+      min-height: 180px;
+      background: var(--card-2);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      direction: ltr;
+      text-align: left;
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>وەرگێڕی فایلی SRT بۆ کوردیی سۆرانی</h1>
+      <p>پشتگیری وەرگێڕانی تا <strong>٥٠٠ دێڕ/بلۆک</strong> لە هەر داواکارییەکدا دەکات، بە پاراستنی ١٠٠٪ـی کات و ژمارەکان</p>
+      <div class="badge">Zero Timestamp Error Architecture</div>
+    </div>
+
+    <div class="card">
+      <label for="apiKey">١. کلیلی APIـی Google Gemini (API Key)</label>
+      <input type="password" id="apiKey" placeholder="لێرە API Keyـەکەت دابنێ (بۆ نموونە AIza...)" />
+      <div class="hint">
+        کلیلەکە تەنیا لەسەر ئامێرەکەی خۆت (لە ناو وێبگەڕەکەتدا) بەکاردێت و بۆ هیچ شوێنێکی تر نانێردرێت جگە لە سێرڤەری Google Gemini.
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="modelSelect">مۆدێلی Gemini</label>
+          <select id="modelSelect">
+            <option value="gemini-2.5-flash" selected>gemini-2.5-flash (خێرا و باش بۆ ٥٠٠ بلۆک)</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro (وردبینی زۆر بەرز)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+          </select>
+        </div>
+        <div>
+          <label for="batchSize">ژمارەی بلۆکەکان لە هەر جارێکدا (Batch Size)</label>
+          <input type="number" id="batchSize" min="10" max="500" value="500" />
+          <div class="hint">لەسەر ٥٠٠ دانراوە، دەتوانیت بیگۆڕیت بۆ ٣٠٠ یان ٢٥٠ ئەگەر فایلت زۆر قورس بوو.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <label>٢. فایلی ژێرنووس (.srt) هەڵبژێرە</label>
+      <label class="file-drop" for="srtFile">
+        <input type="file" id="srtFile" accept=".srt,.txt" />
+        <div id="fileLabel">کلیک لێرە بکە بۆ هەڵبژاردنی فایلی <strong>.srt</strong></div>
+        <div class="hint" id="fileStats">هیچ فایلێک هەڵنەبژێردراوە</div>
+      </label>
+
+      <div class="btn-group">
+        <button class="btn-primary" id="startBtn" disabled>دەستپێکردنی وەرگێڕان</button>
+        <button class="btn-danger" id="stopBtn" disabled>وەستاندن</button>
+        <button class="btn-success" id="downloadBtn" disabled>داگرتنی فایلی وەرگێڕدراو (.srt)</button>
+        <button class="btn-secondary" id="clearBtn">پاککردنەوە</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="status">
+        <span id="statusText">ئامادەیە</span>
+        <span id="countText">0 / 0 بلۆک</span>
+      </div>
+
+      <div class="log" id="logBox">Ready. Select an .srt file and paste your Gemini API key.</div>
+    </div>
+
+    <div class="card">
+      <label for="previewBox">٣. پێشبینینی ئەنجام (پێش داگرتن)</label>
+      <textarea id="previewBox" class="preview-box" readonly placeholder="ئەنجامی وەرگێڕانی .srt لێرە پیشان دەدرێت..."></textarea>
+    </div>
+  </div>
+
+  <script>
+    const apiKeyInput = document.getElementById('apiKey');
+    const modelSelect = document.getElementById('modelSelect');
+    const batchSizeInput = document.getElementById('batchSize');
+    const srtFileInput = document.getElementById('srtFile');
+    const fileLabel = document.getElementById('fileLabel');
+    const fileStats = document.getElementById('fileStats');
+    const startBtn = document.getElementById('startBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const progressBar = document.getElementById('progressBar');
+    const statusText = document.getElementById('statusText');
+    const countText = document.getElementById('countText');
+    const logBox = document.getElementById('logBox');
+    const previewBox = document.getElementById('previewBox');
+
+    let parsedBlocks = [];
+    let translatedBlocks = [];
+    let originalFileName = 'translated.srt';
+    let abortController = null;
+    let isRunning = false;
+
+    // Load saved API key locally if user wants convenience
+    const savedKey = localStorage.getItem('gemini_srt_api_key');
+    if (savedKey) apiKeyInput.value = savedKey;
+    apiKeyInput.addEventListener('change', () => {
+      localStorage.setItem('gemini_srt_api_key', apiKeyInput.value.trim());
+    });
+
+    function log(msg) {
+      const time = new Date().toLocaleTimeString();
+      logBox.textContent += `\n[${time}] ${msg}`;
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function parseSRT(content) {
+      const normalized = content.replace(/\uFEFF/g, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
+      const rawBlocks = normalized.split(/\n\n+/);
+      const blocks = [];
+
+      for (const raw of rawBlocks) {
+        const lines = raw.split('\n');
+        if (lines.length < 2) continue;
+
+        let indexLine = '';
+        let timeLine = '';
+        let textStart = 0;
+
+        if (lines[0].includes('-->')) {
+          indexLine = String(blocks.length + 1);
+          timeLine = lines[0].trim();
+          textStart = 1;
+        } else if (lines.length >= 2 && lines[1].includes('-->')) {
+          indexLine = lines[0].trim();
+          timeLine = lines[1].trim();
+          textStart = 2;
+        } else {
+          continue;
+        }
+
+        const text = lines.slice(textStart).join('\n').trim();
+        blocks.push({ index: indexLine, time: timeLine, text });
+      }
+      return blocks;
+    }
+
+    function buildSRT(blocks) {
+      return blocks.map(b => `${b.index}\n${b.time}\n${b.text}`).join('\n\n') + '\n';
+    }
+
+    srtFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      originalFileName = file.name.replace(/\.srt$/i, '') + '_ku.srt';
+      const content = await file.text();
+      parsedBlocks = parseSRT(content);
+      translatedBlocks = [];
+      downloadBtn.disabled = true;
+      previewBox.value = '';
+      progressBar.style.width = '0%';
+
+      fileLabel.innerHTML = `فایلی هەڵبژێردراو: <strong>${file.name}</strong>`;
+      fileStats.textContent = `کۆی گشتی: ${parsedBlocks.length} بلۆکی ژێرنووس دۆزرایەوە.`;
+      countText.textContent = `0 / ${parsedBlocks.length} بلۆک`;
+      statusText.textContent = parsedBlocks.length > 0 ? 'ئامادەیە بۆ وەرگێڕان' : 'فایلەکە ڕێک نییە!';
+      startBtn.disabled = parsedBlocks.length === 0;
+      log(`Loaded "${file.name}" with ${parsedBlocks.length} subtitle blocks.`);
+    });
+
+    async function callGeminiBatch(apiKey, model, items, signal) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      const prompt = `You are a professional English-to-Central Kurdish (Sorani) movie/series subtitle translator.
+Translate ONLY the subtitle text inside the JSON array below into natural, accurate, idiomatic Central Kurdish (Sorani, Arabic script).
+RULES:
+1. Keep the EXACT same number of items and the EXACT same "id" values.
+2. Preserve line breaks (\n) inside subtitles when appropriate.
+3. Preserve HTML/formatting tags (like <i>, </i>) if present.
+4. Return ONLY a valid JSON array of objects: [{"id": 0, "text": "وەرگێڕان"}, ...]. No markdown, no explanations.
+
+Input JSON:
+${JSON.stringify(items)}`;
+
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal,
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.2,
+            responseMimeType: 'application/json'
+          }
+        })
+      });
+
+      if (!response.ok) {
+        const errText = await response.text();
+        throw new Error(`HTTP ${response.status}: ${errText.slice(0, 300)}`);
+      }
+
+      const data = await response.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) {
+        throw new Error('وەڵامێکی بەتاڵ لە Gemini گەڕایەوە.');
+      }
+
+      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
+      const parsed = JSON.parse(cleaned);
+      if (!Array.isArray(parsed)) {
+        throw new Error('شێوازی وەڵامەکە JSON Array نەبوو.');
+      }
+      return parsed;
+    }
+
+    startBtn.addEventListener('click', async () => {
+      const apiKey = apiKeyInput.value.trim();
+      if (!apiKey) {
+        alert('تکایە سەرەتا کلیلی APIـی Google Gemini دابنێ!');
+        apiKeyInput.focus();
+        return;
+      }
+
+      const model = modelSelect.value;
+      const batchSize = Math.max(10, Math.min(500, parseInt(batchSizeInput.value, 10) || 500));
+      batchSizeInput.value = batchSize;
+
+      localStorage.setItem('gemini_srt_api_key', apiKey);
+      translatedBlocks = parsedBlocks.map(b => ({ ...b }));
+      isRunning = true;
+      abortController = new AbortController();
+
+      startBtn.disabled = true;
+      stopBtn.disabled = false;
+      downloadBtn.disabled = true;
+      srtFileInput.disabled = true;
+
+      log(`Starting translation: ${parsedBlocks.length} blocks, batch size = ${batchSize}, model = ${model}`);
+
+      try {
+        for (let start = 0; start < parsedBlocks.length; start += batchSize) {
+          if (!isRunning) break;
+          const end = Math.min(start + batchSize, parsedBlocks.length);
+          const batch = parsedBlocks.slice(start, end).map((b, idx) => ({
+            id: start + idx,
+            text: b.text
+          }));
+
+          statusText.textContent = `خەریکی وەرگێڕانی بلۆکی ${start + 1} تا ${end}...`;
+          log(`Sending batch ${start + 1} - ${end} (${batch.length} blocks)...`);
+
+          let attempt = 0;
+          let success = false;
+          let result = null;
+
+          while (attempt < 3 && !success && isRunning) {
+            try {
+              attempt++;
+              result = await callGeminiBatch(apiKey, model, batch, abortController.signal);
+              success = true;
+            } catch (err) {
+              if (err.name === 'AbortError') throw err;
+              log(`Attempt ${attempt} failed: ${err.message}`);
+              if (attempt < 3) {
+                statusText.textContent = `دووبارە هەوڵدانەوە (${attempt}/3)...`;
+                await new Promise(r => setTimeout(r, 2000 * attempt));
+              } else {
+                throw err;
+              }
+            }
+          }
+
+          if (result) {
+            const map = new Map();
+            for (const item of result) {
+              if (typeof item?.id === 'number' && typeof item?.text === 'string') {
+                map.set(item.id, item.text);
+              }
+            }
+            let matched = 0;
+            for (let i = start; i < end; i++) {
+              if (map.has(i)) {
+                translatedBlocks[i].text = map.get(i);
+                matched++;
+              }
+            }
+            log(`Batch ${start + 1} - ${end} done. Matched ${matched}/${batch.length} blocks (timestamps 100% locked).`);
+          }
+
+          const percent = Math.round((end / parsedBlocks.length) * 100);
+          progressBar.style.width = `${percent}%`;
+          countText.textContent = `${end} / ${parsedBlocks.length} بلۆک`;
+          previewBox.value = buildSRT(translatedBlocks.slice(0, end));
+        }
+
+        if (isRunning) {
+          statusText.textContent = 'وەرگێڕان بە سەرکەوتوویی تەواو بوو!';
+          downloadBtn.disabled = false;
+          log('ALL DONE! Ready to download.');
+        }
+      } catch (err) {
+        if (err.name === 'AbortError') {
+          statusText.textContent = 'لەلایەن بەکارهێنەرەوە وەستێنرا.';
+          log('Stopped by user.');
+        } else {
+          statusText.textContent = 'هەڵەیەک ڕوویدا، سەیری لۆگەکە بکە.';
+          log(`ERROR: ${err.message}`);
+        }
+      } finally {
+        isRunning = false;
+        startBtn.disabled = parsedBlocks.length === 0;
+        stopBtn.disabled = true;
+        srtFileInput.disabled = false;
+        if (translatedBlocks.length > 0 && previewBox.value.trim().length > 0) {
+          downloadBtn.disabled = false;
+        }
+      }
+    });
+
+    stopBtn.addEventListener('click', () => {
+      if (abortController) {
+        isRunning = false;
+        abortController.abort();
+      }
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      const output = buildSRT(translatedBlocks);
+      const blob = new Blob([output], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = originalFileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      log(`Downloaded "${originalFileName}".`);
+    });
+
+    clearBtn.addEventListener('click', () => {
+      parsedBlocks = [];
+      translatedBlocks = [];
+      srtFileInput.value = '';
+      fileLabel.innerHTML = 'کلیک لێرە بکە بۆ هەڵبژاردنی فایلی <strong>.srt</strong>';
+      fileStats.textContent = 'هیچ فایلێک هەڵنەبژێردراوە';
+      previewBox.value = '';
+      progressBar.style.width = '0%';
+      statusText.textContent = 'ئامادەیە';
+      countText.textContent = '0 / 0 بلۆک';
+      startBtn.disabled = true;
+      downloadBtn.disabled = true;
+      logBox.textContent = 'Cleared.';
+    });
+  </script>
+</body>
+</html>
